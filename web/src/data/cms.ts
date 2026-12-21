@@ -1,0 +1,8 @@
+export type CmsCollection = 'products' | 'categories' | 'gallery' | 'testimonials' | 'contacts';
+export const cmsSections: {id:CmsCollection;label:string}[]=[{id:'products',label:'Produtos'},{id:'categories',label:'Categorias'},{id:'gallery',label:'Galeria'},{id:'testimonials',label:'Avaliações'},{id:'contacts',label:'Mensagens'}];
+export const cmsFields: Record<Exclude<CmsCollection,'contacts'>,{name:string;label:string;type:'text'|'textarea'|'url'|'category'|'checkbox'|'file';required?:boolean;multiple?:boolean}[]>={
+ products:[{name:'name',label:'Nome do produto',type:'text',required:true},{name:'slug',label:'Endereço da página (somente letras minúsculas, números e hífens)',type:'text',required:true},{name:'description',label:'Descrição',type:'textarea',required:true},{name:'category',label:'Categoria',type:'category'},{name:'image_url',label:'URL da imagem de capa (opcional)',type:'url'},{name:'photos',label:'Fotografias — até 12 imagens, 5 MB cada',type:'file',multiple:true},{name:'illustrative',label:'As imagens são ilustrativas',type:'checkbox'},{name:'featured',label:'Destacar na página inicial',type:'checkbox'}],
+ categories:[{name:'name',label:'Nome da categoria',type:'text',required:true}],
+ gallery:[{name:'title',label:'Título da fotografia',type:'text',required:true},{name:'category',label:'Categoria',type:'category'},{name:'image_url',label:'URL da imagem (opcional)',type:'url'},{name:'photo',label:'Fotografia — até 5 MB',type:'file'},{name:'illustrative',label:'Imagem ilustrativa',type:'checkbox'}],
+ testimonials:[{name:'quote',label:'Avaliação real do cliente',type:'textarea',required:true}]
+};
