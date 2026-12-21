@@ -1,0 +1,8 @@
+import { Search } from 'lucide-react';
+import { useListFilter } from '@/hooks/use-list-filter';
+import { ProductCard } from '@/components/product-card';
+import type { Product } from '@/lib/content';
+export function ProductList({products}: {products:Product[]}) {
+ const filter=useListFilter({items:products,searchText:item=>`${item.name} ${item.description}`,categoryOf:item=>item.expand?.category?.name||'Outros'});
+ return <section className="section catalog-section"><div className="catalog-controls"><label className="search-field"><Search size={18}/><input aria-label="Buscar produtos" value={filter.query} onChange={event=>filter.setQuery(event.target.value)} placeholder="O que você quer criar?"/></label><span>{filter.results.length} possibilidades para o seu momento</span></div><div className="filter-chips"><button className={!filter.category?'selected':''} aria-pressed={!filter.category} onClick={()=>filter.setCategory(null)}>Todos os produtos</button>{filter.categories.map(category=><button className={filter.category===category?'selected':''} aria-pressed={filter.category===category} key={category} onClick={()=>filter.setCategory(category)}>{category}</button>)}</div><div className="product-grid catalog-grid">{filter.results.map(product=><ProductCard product={product} key={product.id}/>)}</div>{!filter.results.length&&<div className="status-message"><p>Nenhum produto encontrado. Tente outra palavra ou categoria.</p><button className="text-link" onClick={filter.reset}>Limpar filtros</button></div>}<p className="media-note">As imagens ilustrativas são referências visuais, não fotografias de trabalhos realizados. Modelos e acabamentos são definidos em cada proposta.</p></section>;
+}
