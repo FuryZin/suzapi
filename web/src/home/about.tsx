@@ -1,0 +1,4 @@
+import { Flower2 } from 'lucide-react';
+export function About() {
+ return <section id="sobre" className="section about"><div className="about-label"><span className="eyebrow">PRAZER, SOMOS A SUZAPI</span><div className="since">2017<span>O COMEÇO DE MUITAS HISTÓRIAS</span></div></div><div className="about-copy"><h2>Mais do que criar produtos.<br/><em>Criar significado.</em></h2><p>Desde 2017, a SUZAPI DIGITAL dá forma a ideias e transforma comemorações em lembranças especiais. Em Anápolis, Goiás, unimos a criatividade das artes digitais ao cuidado da papelaria personalizada.</p><p>Convites, lembrancinhas e produtos criativos nascem da mesma dedicação: entender o que torna cada momento único e traduzir isso em detalhes feitos com carinho.</p><div className="about-signature"><Flower2 strokeWidth={1.1} size={28}/><span>Com carinho, <em>Suzapi Digital</em></span></div></div></section>;
+}
