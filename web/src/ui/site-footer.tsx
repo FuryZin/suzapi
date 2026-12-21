@@ -1,0 +1,6 @@
+import { Link } from 'react-router';
+import { Flower2, ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
+import { brand, whatsappLink } from '@/data/brand';
+export function SiteFooter() {
+ return <><footer className="site-footer"><div className="footer-top"><Link className="wordmark" to="/"><Flower2 size={32} strokeWidth={1.2}/><span>SUZAPI<small>D I G I T A L</small></span></Link><p>Ideias que ganham forma.<br/>Momentos que viram lembranças.</p><div className="footer-links"><Link to="/catalogo">Nossos produtos</Link><Link to="/galeria">Galeria de inspirações</Link><Link to="/#contato">Fale com a gente</Link></div><div className="footer-links"><a href={whatsappLink()} target="_blank" rel="noreferrer">{brand.phone} <ArrowUpRight size={14}/></a><a href={brand.instagram} target="_blank" rel="noreferrer"><Instagram size={15}/> @suzapidigital</a><span>{brand.location}</span></div></div><div className="footer-bottom"><span>© 2026 SUZAPI DIGITAL · Criando com carinho desde 2017.</span><Link to="/admin">Área administrativa</Link></div></footer><a className="whatsapp-float" href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Conversar com a SUZAPI DIGITAL pelo WhatsApp"><MessageCircle size={24}/><span>Vamos conversar?</span></a></>;
+}
