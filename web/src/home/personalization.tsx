@@ -1,0 +1,5 @@
+import { ArrowUpRight, Flower2, Check } from 'lucide-react';
+import { whatsappLink } from '@/data/brand';
+export function Personalization() {
+ return <section className="personalization"><div className="personalization-art" aria-hidden="true"><Flower2 strokeWidth={0.7}/><span>sua<br/><em>ideia.</em></span><small>O EXTRAORDINÁRIO MORA NOS DETALHES</small></div><div className="personalization-copy"><span className="eyebrow">EXCLUSIVAMENTE SEU</span><h2>Sua ideia,<br/><em>nossa criatividade.</em></h2><p>Um nome, uma cor, um tema ou uma lembrança. O ponto de partida é você. Transformamos suas referências em produtos que fazem sentido para o seu momento.</p><p>Cada pedido é desenvolvido com atenção aos detalhes, do primeiro traço à escolha dos acabamentos.</p><div className="custom-options">{['Seu tema','Seu nome','Sua ocasião','Suas preferências'].map(item=><span key={item}><Check size={15}/>{item}</span>)}</div><a className="button" href={whatsappLink()} target="_blank" rel="noreferrer">Conte sua ideia para nós <ArrowUpRight size={17}/></a></div></section>;
+}
